@@ -1,0 +1,10 @@
+{
+  "id": "paseo-keyword-palette",
+  "name": "CLAUDE.md 키워드 팔레트",
+  "description": "~/.claude/CLAUDE.md의 키워드 표를 컴포저 위 팝오버로 보여주고 클릭하면 삽입합니다",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.20.0",
+    "app": ">0.19.2"
+  }
+}

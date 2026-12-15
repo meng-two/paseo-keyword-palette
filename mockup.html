@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Paseo 키워드 팔레트 — 목업 3종</title>
+<style>
+  :root {
+    --bg: #0e0f12; --s0: #16181d; --s1: #1d2027; --s2: #262a33; --line: #2e333d;
+    --fg: #e6e8ec; --muted: #8b919c; --accent: #7aa2f7; --accent2: #9ece6a; --warn: #e0af68;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 "Pretendard", "Segoe UI", system-ui, sans-serif; }
+  header.page { padding: 28px 40px 8px; }
+  header.page h1 { margin: 0 0 4px; font-size: 22px; }
+  header.page p { margin: 0; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; padding: 16px 40px; }
+  .tabs button { background: var(--s1); color: var(--muted); border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit; }
+  .tabs button.on { color: var(--fg); border-color: var(--accent); background: var(--s2); }
+  section.mock { display: none; padding: 0 40px 40px; }
+  section.mock.on { display: block; }
+  .desc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .card { background: var(--s0); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card code, kbd { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; }
+  kbd { background: var(--s2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: var(--fg); }
+  .pro { color: var(--accent2); } .con { color: var(--warn); }
+
+  /* fake app */
+  .app { position: relative; height: 560px; display: grid; grid-template-columns: 220px 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--s0); }
+  .app.withPanel { grid-template-columns: 220px 1fr 300px; }
+  .side { background: var(--bg); border-right: 1px solid var(--line); padding: 12px; }
+  .side .ws { color: var(--muted); font-size: 12px; margin: 12px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .side .row { padding: 6px 8px; border-radius: 6px; color: var(--fg); }
+  .side .row.on { background: var(--s2); }
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .tabbar { display: flex; gap: 2px; border-bottom: 1px solid var(--line); padding: 0 8px; background: var(--bg); }
+  .tabbar span { padding: 9px 12px; color: var(--muted); font-size: 13px; }
+  .tabbar span.on { color: var(--fg); border-bottom: 2px solid var(--accent); }
+  .chat { flex: 1; padding: 18px 22px; overflow: hidden; }
+  .msg { max-width: 560px; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: var(--s1); }
+  .msg.me { margin-left: auto; background: #233150; }
+  .composerWrap { padding: 10px 16px 16px; }
+  .pills { display: flex; gap: 6px; margin-bottom: 6px; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--s1); border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+  .pill.on { color: var(--fg); border-color: var(--accent); }
+  .composer { background: var(--s1); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 64px; color: var(--fg); position: relative; }
+  .composer .ph { color: var(--muted); }
+  .composer .hint { position: absolute; right: 12px; bottom: 10px; color: var(--muted); font-size: 12px; }
+  .caret { display: inline-block; width: 1px; height: 16px; background: var(--fg); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* keyword list (shared) */
+  .kw { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; align-items: start; }
+  .kw:hover, .kw.sel { background: var(--s2); }
+  .kw .k { font-family: "JetBrains Mono", Consolas, monospace; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .kw .k small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+  .kw .d { color: var(--fg); font-size: 13px; }
+  .kw .d .ref { color: var(--muted); font-size: 12px; }
+
+  /* Mockup 1: Explorer panel */
+  .panel { border-left: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; }
+  .panel .ph { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .panel .ph b { font-size: 13px; }
+  .panel .search { margin: 10px 12px 4px; background: var(--s1); border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; color: var(--muted); font-size: 13px; }
+  .panel .list { padding: 6px; overflow: auto; flex: 1; }
+  .panel .foot { border-top: 1px solid var(--line); padding: 8px 12px; font-size: 11px; color: var(--muted); }
+
+  /* Mockup 2: full screen */
+  .screen { padding: 26px 34px; overflow: auto; }
+  .screen h2 { margin: 0 0 2px; font-size: 20px; }
+  .screen .src { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .tile { background: var(--s1); border: 1px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; }
+  .tile:hover { border-color: var(--accent); }
+  .tile .k { font-family: "JetBrains Mono", Consolas, monospace; color: var(--accent); font-size: 18px; font-weight: 700; }
+  .tile .alias { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .tile p { margin: 8px 0 0; font-size: 13px; }
+  .tile .ref { display: inline-block; margin-top: 8px; font-size: 11px; color: var(--muted); background: var(--s2); padding: 1px 6px; border-radius: 4px; }
+
+  /* Mockup 3: composer pill popover */
+  .pop { position: absolute; left: 236px; bottom: 112px; width: 380px; background: var(--s1); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.5); padding: 8px; display: none; }
+  .pop.on { display: block; }
+  .pop .top { display: flex; justify-content: space-between; padding: 4px 8px 8px; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+
+  .toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: var(--s2); border: 1px solid var(--accent); padding: 6px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  .note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Paseo 플러그인 · 키워드 팔레트 — 목업 3종</h1>
+  <p><code>~/.claude/CLAUDE.md</code>의 <b>## 키워드</b> 표를 데몬이 읽어 캐시 → <kbd>Ctrl</kbd>+<kbd>Space</kbd>로 목록 표시 → 항목 클릭 시 컴포저에 키워드 삽입. 각 목업에서 <kbd>Ctrl</kbd>+<kbd>Space</kbd>를 눌러 보세요.</p>
+</header>
+
+<nav class="tabs">
+  <button class="on" data-t="m1">A. Explorer 패널</button>
+  <button data-t="m2">B. 전체 화면 치트시트</button>
+  <button data-t="m3">C. 컴포저 필 팝오버</button>
+</nav>
+
+<!-- ============ A ============ -->
+<section class="mock on" id="m1">
+  <div class="desc">
+    <div class="card"><h3>동작</h3><ul>
+      <li><kbd>Ctrl</kbd>+<kbd>Space</kbd> → 오른쪽 Explorer에 패널 토글 (<code>workspaceLayout.open({ panelId })</code>)</li>
+      <li>채팅을 가리지 않고 옆에 고정 — 보면서 입력 가능</li>
+      <li>항목 클릭 → 현재 에이전트 컴포저에 <code>insertText("pp ")</code></li>
+    </ul></div>
+    <div class="card"><h3>평가</h3><ul>
+      <li class="pro">API로 완전 구현 가능 (addWorkspacePanel + addAction/addKeybinding)</li>
+      <li class="pro">패널 포커스 시 ↑↓/Enter 키보드 선택 (useActionScope)</li>
+      <li class="con">화면 폭 300px 차지, 워크스페이스 밖(홈 화면)에선 동작 X</li>
+    </ul></div>
+  </div>
+  <div class="app withPanel" id="app1">
+    <div class="side"><div class="ws">Projects</div><div class="row">AI</div><div class="row on">· paseo-keyword-palette</div><div class="row">· tutor-vault</div></div>
+    <div class="main">
+      <div class="tabbar"><span class="on">claude · 키워드 팔레트</span><span>Terminal</span><span>Files</span></div>
+      <div class="chat"><div class="msg me">이 함수 왜 느린지 설명만 해줘</div><div class="msg">프로파일 결과 N+1 쿼리가 원인입니다…</div></div>
+      <div class="composerWrap"><div class="composer"><span class="out"></span><span class="caret"></span><span class="hint"><kbd>Ctrl</kbd>+<kbd>Space</kbd> 키워드</span></div></div>
+    </div>
+    <div class="panel" data-panel>
+      <div class="ph"><b>⌨ 키워드</b><span style="color:var(--muted);font-size:12px">✕</span></div>
+      <div class="search">필터… (예: wc)</div>
+      <div class="list" data-list></div>
+      <div class="foot">CLAUDE.md · 6개 · 수정 감지 시 자동 갱신</div>
+    </div>
+    <div class="toast"></div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="mock" id="m2">
+  <div class="desc">
+    <div class="card"><h3>동작</h3><ul>
+      <li><kbd>Ctrl</kbd>+<kbd>Space</kbd> → 플러그인 전용 화면으로 이동 (<code>openScreen({ screenId: "keywords" })</code>)</li>
+      <li>사이드바 하단 행으로도 진입</li>
+      <li>타일 클릭 → 키워드 복사 + 마지막 에이전트 컴포저에 삽입 후 복귀</li>
+    </ul></div>
+    <div class="card"><h3>평가</h3><ul>
+      <li class="pro">가장 단순, 어느 화면에서든 동작 (context: global)</li>
+      <li class="pro">설명이 긴 항목·향후 표 추가에 여유</li>
+      <li class="con">화면 전환 — 채팅 맥락이 잠깐 사라짐</li>
+    </ul></div>
+  </div>
+  <div class="app" id="app2">
+    <div class="side"><div class="ws">Projects</div><div class="row">AI</div><div class="row">· paseo-keyword-palette</div><div class="ws" style="margin-top:300px">Plugins</div><div class="row on">⌨ 키워드</div></div>
+    <div class="main">
+      <div class="screen">
+        <h2>키워드 치트시트</h2>
+        <div class="src">~/.claude/CLAUDE.md › ## 키워드 · 2026-12-08 14:02 로드</div>
+        <div class="grid" data-grid></div>
+      </div>
+    </div>
+    <div class="toast"></div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="mock" id="m3">
+  <div class="desc">
+    <div class="card"><h3>동작</h3><ul>
+      <li>컴포저 위 <b>⌨ 키워드</b> 필 클릭 → 팝오버 (<code>addComposerPillItem</code> + <code>openPopover</code>)</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Space</kbd>는 팝오버 대신 <b>A안 패널</b>을 여는 폴백</li>
+      <li>항목 클릭 → 해당 컴포저에 삽입 후 팝오버 닫힘</li>
+    </ul></div>
+    <div class="card"><h3>평가</h3><ul>
+      <li class="pro">입력 위치 바로 위 — 시선 이동 최소, 모바일 바텀시트 자동</li>
+      <li class="con">문서상 액션(run)에서 팝오버를 여는 API 없음 → 단축키로 직접 열기 불가</li>
+      <li class="con">에이전트 탭에서만 보임</li>
+    </ul></div>
+  </div>
+  <div class="app" id="app3">
+    <div class="side"><div class="ws">Projects</div><div class="row">AI</div><div class="row on">· paseo-keyword-palette</div></div>
+    <div class="main">
+      <div class="tabbar"><span class="on">claude · 키워드 팔레트</span><span>Terminal</span></div>
+      <div class="chat"><div class="msg me">이 리팩터링 계획 검토해줘</div><div class="msg">세 단계로 나누는 걸 제안합니다…</div></div>
+      <div class="composerWrap">
+        <div class="pills"><span class="pill">Tasks</span><span class="pill">Subagents</span><span class="pill" data-pilltoggle>⌨ 키워드</span></div>
+        <div class="composer"><span class="out"></span><span class="caret"></span><span class="hint">필 클릭</span></div>
+      </div>
+    </div>
+    <div class="pop" data-pop><div class="top"><span>CLAUDE.md 키워드</span><span>클릭하여 삽입</span></div><div data-list></div></div>
+    <div class="toast"></div>
+  </div>
+</section>
+
+<script>
+// 실제 플러그인에선 데몬 RPC가 CLAUDE.md의 "## 키워드" 표를 파싱해 반환하는 데이터
+const KW = [
+  { k: "rft", note: "단락 태그", d: "그 단락이 내 생각·추정·회상이 맞는지 확인. 틀리면 반박, 옳으면 <code>rft: 맞음</code>" },
+  { k: "sup", d: "감독 모드", ref: "instructions/delegation.md" },
+  { k: "wc", alias: "wc{N}", d: "구현/비판 루프 (감독 모드 포함). N 생략 시 3", ref: "instructions/delegation.md" },
+  { k: "pp", d: "우선 대답만 — 파일 수정·실행 안 함" },
+  { k: "qq", d: "키워드가 붙은 내용에 대해 대답" },
+  { k: "qp", alias: "pq", d: "pp + qq" },
+];
+
+function rowHTML(x) {
+  return `<div class="kw" data-k="${x.k}"><div class="k">${x.k}${x.alias ? `<small>${x.alias}</small>` : x.note ? `<small>${x.note}</small>` : ""}</div>` +
+         `<div class="d">${x.d}${x.ref ? `<div class="ref">→ ${x.ref}</div>` : ""}</div></div>`;
+}
+document.querySelectorAll("[data-list]").forEach(el => el.innerHTML = KW.map(rowHTML).join(""));
+document.querySelector("[data-grid]").innerHTML = KW.map(x =>
+  `<div class="tile" data-k="${x.k}"><span class="k">${x.k}</span>${x.alias ? `<span class="alias">${x.alias}</span>` : ""}` +
+  `<p>${x.d}</p>${x.ref ? `<span class="ref">${x.ref}</span>` : ""}</div>`).join("");
+
+function toast(app, msg) {
+  const t = app.querySelector(".toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1400);
+}
+function insert(app, k) {
+  const out = app.querySelector(".out");
+  if (out) out.textContent += k + " ";
+  toast(app, `컴포저에 "${k}" 삽입`);
+}
+
+// 클릭 삽입
+document.querySelectorAll(".app").forEach(app => {
+  app.addEventListener("click", e => {
+    const item = e.target.closest("[data-k]");
+    if (item) {
+      insert(app, item.dataset.k);
+      app.querySelector("[data-pop]")?.classList.remove("on");
+      if (app.id === "app2") toast(app, `"${item.dataset.k}" 삽입 → 이전 에이전트로 복귀`);
+    }
+    if (e.target.closest("[data-pilltoggle]")) {
+      const p = app.querySelector("[data-pop]"); p.classList.toggle("on");
+      e.target.closest("[data-pilltoggle]").classList.toggle("on", p.classList.contains("on"));
+    }
+  });
+});
+
+// 탭
+const tabs = document.querySelectorAll(".tabs button");
+tabs.forEach(b => b.onclick = () => {
+  tabs.forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section.mock").forEach(s => s.classList.toggle("on", s.id === b.dataset.t));
+});
+
+// Ctrl+Space 시뮬레이션
+document.addEventListener("keydown", e => {
+  if (!(e.ctrlKey && e.code === "Space")) return;
+  e.preventDefault();
+  const cur = document.querySelector("section.mock.on").id;
+  if (cur === "m1") {
+    const app = document.getElementById("app1");
+    app.classList.toggle("withPanel");
+    app.querySelector("[data-panel]").style.display = app.classList.contains("withPanel") ? "" : "none";
+  } else if (cur === "m2") {
+    toast(document.getElementById("app2"), "openScreen({ screenId: \"keywords\" })");
+  } else {
+    toast(document.getElementById("app3"), "단축키 → A안 패널 열기 (팝오버는 필 클릭으로만)");
+  }
+});
+</script>
+</body>
+</html>
