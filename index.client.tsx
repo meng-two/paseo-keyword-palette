@@ -13,7 +13,6 @@ export default function contribute(client: PluginClientContext) {
         togglePalette(agent.id);
       },
     }),
-    client.addKeybinding({ action: "keywords.toggle", combo: "Ctrl+Space" }),
   ];
   return () => removers.forEach((remove) => remove());
 }

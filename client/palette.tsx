@@ -12,7 +12,7 @@ import { type Keyword, keywordsRpc } from "../shared/keywords";
 
 type Opener = PluginComposerPillItemProps["openPopover"];
 
-/** Pill openers by agent id, so the Ctrl+Space action can open the popover of that agent's pill. */
+/** Pill openers by agent id, so the toggle action can open the popover of that agent's pill. */
 const openers = new Map<string, Opener>();
 /** Close function of the popover that is open, if any. */
 let closeOpen: (() => void) | null = null;
@@ -35,7 +35,7 @@ export function KeywordPill({ agentId, openPopover }: PluginComposerPillItemProp
       if (openers.get(agentId) === openPopover) openers.delete(agentId);
     };
   }, [agentId, openPopover]);
-  return <ComposerPill icon="Keyboard" label="키워드" title="CLAUDE.md 키워드 (Ctrl+Space)" onPress={() => openPopover(PalettePopover)} />;
+  return <ComposerPill icon="Keyboard" label="키워드" title="CLAUDE.md 키워드" onPress={() => openPopover(PalettePopover)} />;
 }
 
 function PalettePopover({ theme, agentId, close }: PluginComposerPillPopoverProps) {

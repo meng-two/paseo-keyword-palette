@@ -17,7 +17,6 @@ Plugins must be enabled on the daemon (**Settings → Plugins → Enable plugins
 | Way | Action |
 |---|---|
 | **키워드** composer pill | Open the palette |
-| Ctrl+Space | Toggle the palette for the current agent |
 | Click a row | Insert the keyword (plus a space) into the composer and focus it |
 
 ## Table format

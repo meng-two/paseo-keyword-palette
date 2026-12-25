@@ -17,7 +17,6 @@ paseo plugin add git:meng-two/paseo-keyword-palette
 | 방법 | 동작 |
 |---|---|
 | 컴포저의 **키워드** 필 | 팔레트 열기 |
-| Ctrl+Space | 현재 에이전트의 팔레트 열기/닫기 |
 | 행 클릭 | 키워드(+공백)를 컴포저에 삽입하고 포커스 |
 
 ## 표 형식
